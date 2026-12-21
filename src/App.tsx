@@ -53,87 +53,9 @@ function App() {
     { event: 'BDSec CTF 2025', placement: '549th', points: '100' },
   ];
 
-  // Glitch effect styles
-  const glitchStyles = `
-    @keyframes glitch {
-      0% {
-        text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
-                    -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
-                    -0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
-      }
-      14% {
-        text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
-                    -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
-                    -0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
-      }
-      15% {
-        text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
-                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
-                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
-      }
-      49% {
-        text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
-                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
-                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
-      }
-      50% {
-        text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
-                    0.05em 0 0 rgba(0, 255, 0, 0.75),
-                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
-      }
-      99% {
-        text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
-                    0.05em 0 0 rgba(0, 255, 0, 0.75),
-                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
-      }
-      100% {
-        text-shadow: -0.025em 0 0 rgba(255, 0, 0, 0.75),
-                    -0.025em -0.025em 0 rgba(0, 255, 0, 0.75),
-                    -0.025em -0.05em 0 rgba(0, 0, 255, 0.75);
-      }
-    }
-
-    .nav-link {
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .nav-link:hover {
-      animation: glitch 0.75s infinite;
-      color: #ec4899 !important; /* pink-500 */
-    }
-
-    .nav-link::before,
-    .nav-link::after {
-      content: attr(data-text);
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-    }
-
-    .nav-link:hover::before {
-      animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both 5;
-      color: #0ff;
-      z-index: -1;
-      opacity: 0.8;
-    }
-
-    .nav-link:hover::after {
-      animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both 5;
-      color: #f0f;
-      z-index: -2;
-      opacity: 0.8;
-    }
-  `;
 
   return (
     <div className="bg-black text-white min-h-screen overflow-x-hidden">
-      {/* Add the glitch styles */}
-      <style>{glitchStyles}</style>
-
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-sm border-b border-lime-400/90">
         <div className="max-w-6xl mx-auto px-4 py-4">
@@ -297,10 +219,6 @@ function App() {
                 src="/images/logo.png"
                 alt="Coney Island Arcade Logo"
                 className="w-full h-full object-contain"
-                onError={(e) => {
-                  // Fallback to a placeholder if image fails to load
-                  e.currentTarget.src = 'https://via.placeholder.com/256/111827/1f2937?text=CIA';
-                }}
               />
               {/* Optional: Add a subtle glow effect */}
               <div className="absolute inset-0 rounded-full bg-gradient-to-br from-green-400/20 to-pink-400/20 blur-xl -z-10"></div>
